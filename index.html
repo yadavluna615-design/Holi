@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holi With My Love 💖</title>
+
+<style>
+body {
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: radial-gradient(circle at 20% 30%, #ff0080, transparent 40%),
+                radial-gradient(circle at 80% 20%, #00f2ff, transparent 40%),
+                radial-gradient(circle at 50% 80%, #ffcc00, transparent 40%),
+                linear-gradient(135deg,#ff512f,#dd2476);
+    background-blend-mode: screen;
+    color:white;
+}
+
+h1 { font-size:42px; text-shadow:2px 2px 8px black; margin-bottom:10px; }
+h2 { font-size:25px; margin-bottom:20px; }
+
+button {
+    margin-top:25px;
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:white;
+    color:#ff0080;
+    font-weight:bold;
+}
+
+/* Balloons */
+.balloon {
+    width:110px;
+    height:140px;
+    border-radius:50% 50% 45% 45%;
+    position:absolute;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+    color:white;
+    animation:float 6s ease-in-out infinite;
+    box-shadow: inset -5px -10px 20px rgba(0,0,0,0.2);
+}
+@keyframes float {0% {transform:translateY(0px);} 50% {transform:translateY(-50px) translateX(5px);} 100% {transform:translateY(0px);}}
+
+/* Splash */
+.splash {
+    position:absolute;
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    opacity:0.8;
+    animation:splash 0.7s forwards;
+}
+@keyframes splash {from {transform:scale(0); opacity:1;} to {transform:scale(3); opacity:0;}}
+
+/* Pichkari spray */
+.pichkari {
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    opacity:0.7;
+    animation:shoot 1s linear forwards;
+}
+@keyframes shoot { to { transform:translateY(-300px) translateX(50px); opacity:0; } }
+
+/* Image container popup */
+.imagePopup {
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    z-index:100;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+.imagePopup img {
+    width:300px;
+    border-radius:10px;
+}
+
+/* Fullscreen video */
+.fullscreenVideo {
+    position:fixed; top:0; left:0;
+    width:100%; height:100%;
+    background:black; display:flex;
+    flex-direction:column; justify-content:center; align-items:center; z-index:101;
+}
+.fullscreenVideo video {
+    width:100%; height:100%; object-fit:cover;
+}
+.videoText { position:absolute; top:30px; color:white; font-size:35px; text-shadow:2px 2px 6px black; z-index:102; }
+.closeBtn { position:absolute; top:15px; right:15px; background:white; color:black; padding:8px 15px; border:none; border-radius:20px; cursor:pointer; z-index:102; }
+</style>
+</head>
+
+<body>
+
+<h1>🌈 Happy Holi My Love 💖</h1>
+<h2>Click the balloons to see memories 🎉</h2>
+<button onclick="throwColor()">Throw Color 🎨</button>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<script>
+const colors=["#ff0080","#00f2ff","#ffcc00","#00ff88","#ff5733"];
+const emojis=["🎉","🌈","💦","🥳","✨"];
+let count=0;
+
+// Balloon images
+const balloonImages=[
+    "k1.png",
+    "k2.png",
+    "o.jpg",
+    "k4.jpg",
+    "k5.png",
+];
+
+// Create balloons
+for(let i=0;i<5;i++){
+    let balloon=document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.style.background=colors[i%colors.length];
+    balloon.style.left=Math.random()*(window.innerWidth-120)+"px";
+    balloon.style.top=Math.random()*(window.innerHeight-200)+"px";
+    balloon.innerHTML=emojis[i%emojis.length];
+
+    balloon.onclick=function(){
+        explodeBalloon(balloon,colors[i%colors.length]);
+        showImageContainer(balloonImages[i]);
+        balloon.remove();
+    }
+    document.body.appendChild(balloon);
+}
+
+// Balloon explosion
+function explodeBalloon(balloon,color){
+    let splash=document.createElement("div");
+    splash.classList.add("splash");
+    splash.style.background=color;
+    splash.style.left=balloon.style.left;
+    splash.style.top=balloon.style.top;
+    document.body.appendChild(splash);
+    setTimeout(()=>splash.remove(),700);
+}
+
+// Show image in container
+function showImageContainer(src){
+    let container=document.createElement("div");
+    container.classList.add("imagePopup");
+    container.innerHTML=`<img src="${src}"><br><button class="closeBtn" onclick="this.parentElement.remove()">Close</button>`;
+    document.body.appendChild(container);
+}
+
+// Throw color button
+function throwColor(){
+    count++;
+    for(let i=0;i<8;i++){
+        let spray=document.createElement("div");
+        spray.classList.add("pichkari");
+        spray.style.left=(window.innerWidth/2 + Math.random()*100 -50)+"px";
+        spray.style.top=(window.innerHeight-100)+"px";
+        spray.style.background=colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(spray);
+        setTimeout(()=>spray.remove(),1000);
+    }
+    if(count===3){
+        showFinalVideo();
+    }
+}
+
+// Fullscreen video
+function showFinalVideo(){
+    let overlay=document.createElement("div");
+    overlay.classList.add("fullscreenVideo");
+    overlay.innerHTML=`
+        <div class="videoText">💖 Happy Holi My Forever 💖</div>
+        <button class="closeBtn" onclick="this.parentElement.remove()">Close</button>
+        <video autoplay controls>
+            <source src="luna3.mp4">
+        </video>
+    `;
+    document.body.appendChild(overlay);
+}
+</script>
+
+</body>
+</html>
